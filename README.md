@@ -23,9 +23,9 @@ Raw video pixels introduce heavy variance from backgrounds, lighting, skin tone,
 
 * `0_collect_imgs.py` — Captures webcam samples (`50` images per class across `45` classes) into numbered class folders.
 * `0_recollect_single_class.py` — Re-captures `50` samples for a single target class ID without redoing the full dataset.
-* `1_create_dataset_combined.py` — Extracts 108-element feature vectors from signer directories (`./data/data-mohammed-lahoua`, `./data/data-ayman-hayyani`) with signer tags and saves `./data/data_combined.pickle`.
+* `1_create_dataset_combined.py` — Extracts 108-element feature vectors from signer directories (`./data/data-person1`, `./data/data-person2`) with signer tags and saves `./data/data_combined.pickle`.
 * `2_train_protocol1_mixed.py` — Trains and evaluates a Random Forest classifier on an 80/20 stratified split of pooled multi-signer data (`./models/model_protocol1.p`).
-* `2_train_protocol2_loso.py` — Runs bidirectional LOSO cross-person validation (`Mohammed → Ayman` and `Ayman → Mohammed`) and saves `./models/model_protocol2_run1.p` and `./models/model_protocol2_run2.p`.
+* `2_train_protocol2_loso.py` — Runs bidirectional LOSO cross-person validation (`person1 → person2` and `person2 → person1`) and saves `./models/model_protocol2_run1.p` and `./models/model_protocol2_run2.p`.
 * `2_train_protocol3_custom.py` — Alternates training and test signers across class halves so every class is tested on an unseen signer for that gesture (`./models/model_protocol3.p`).
 * `3_inference_classifier_advanced.py` — Runs real-time webcam inference, landmark drawing, bounding boxes, and confidence display (press `q` to quit).
 * `requirements.txt` — Core Python dependencies (`opencv-python`, `mediapipe`, `scikit-learn`).
